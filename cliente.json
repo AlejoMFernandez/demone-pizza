@@ -1,0 +1,313 @@
+{
+  "$schema": "./docs/cliente.schema.json",
+  "id": "demone-pizza",
+  "nombre": "Demone Pizza",
+  "pais": "AR",
+  "idioma": "es",
+  "modo": "demo",
+  "whatsapp": "",
+  "instagram": "demonepizza",
+  "prefijoPedido": "DMN",
+  "supabase": {
+    "url": "",
+    "anonKey": ""
+  },
+  "marca": {
+    "logo": "img/diablito.svg",
+    "logoPanel": "img/diablito.svg",
+    "logoClaro": "img/diablito.svg",
+    "isotipo": "img/diablito.svg",
+    "favicon": "img/diablito.svg",
+    "colores": {
+      "fondo": "#F6EEE2",
+      "superficie": "#FFFAF2",
+      "texto": "#140E0C",
+      "primario": "#BC3328",
+      "sobrePrimario": "#FFF8EE",
+      "acento": "#D2B48C",
+      "sobreAcento": "#140E0C",
+      "borde": "#E2D2BA"
+    },
+    "fuentes": {
+      "titulos": "'Schibsted', system-ui, sans-serif",
+      "texto": "'Schibsted', system-ui, sans-serif",
+      "googleFonts": "",
+      "css": "css/fuentes.css"
+    },
+    "estilo": {
+      "forma": "recta",
+      "sombra": "suave",
+      "borde": "2px",
+      "mayusculas": false
+    }
+  },
+  "modulos": {
+    "carta": true,
+    "carrito": true,
+    "reservas": false,
+    "admin": true
+  },
+  "horarios": {
+    "lun": [],
+    "mar": [],
+    "mie": [
+      [
+        "19:30",
+        "00:00"
+      ]
+    ],
+    "jue": [
+      [
+        "19:30",
+        "00:00"
+      ]
+    ],
+    "vie": [
+      [
+        "19:30",
+        "00:00"
+      ]
+    ],
+    "sab": [
+      [
+        "19:30",
+        "00:00"
+      ]
+    ],
+    "dom": [
+      [
+        "19:30",
+        "00:00"
+      ]
+    ]
+  },
+  "pedidos": {
+    "salidas": [
+      "mercadopago"
+    ],
+    "tipos": [
+      "retiro"
+    ],
+    "envio": 0,
+    "minimo": 0
+  },
+  "pagos": {
+    "mercadopago": {
+      "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+      "modo": "sandbox"
+    }
+  },
+  "cartaQR": {
+    "estilo": "marca",
+    "textos": {
+      "kicker": "Es Demone, bebé",
+      "titulo": "La carta",
+      "sub": "Pizza de fermentación lenta, vino y cositas",
+      "pie": "Crámer 3476 · Núñez"
+    }
+  },
+  "carta": {
+    "categorias": [
+      {
+        "id": "pizzas",
+        "nombre": "Pizzas",
+        "bajada": "Fermentación lenta, un único tamaño. Recomendamos una pizza por persona."
+      },
+      {
+        "id": "entradas",
+        "nombre": "Entradas"
+      },
+      {
+        "id": "postres",
+        "nombre": "Postres"
+      },
+      {
+        "id": "bebidas",
+        "nombre": "Bebidas"
+      }
+    ],
+    "productos": [
+      {
+        "id": "margherita",
+        "categoria": "pizzas",
+        "nombre": "Margherita",
+        "descripcion": "Mozzarella, salsa de tomate, oliva, albahaca y parmesano. Con queso vegano: +$2.000.",
+        "precio": 21000,
+        "foto": "img/carta-01.webp"
+      },
+      {
+        "id": "marinara",
+        "categoria": "pizzas",
+        "nombre": "Marinara",
+        "descripcion": "Salsa de tomate, cherry asados, ajo, oliva, pimienta y albahaca. Con anchoas, alcaparras y parmesano: +$2.000.",
+        "precio": 21000,
+        "foto": "img/carta-02.webp",
+        "etiquetas": [
+          "veggie"
+        ]
+      },
+      {
+        "id": "pepperoni",
+        "categoria": "pizzas",
+        "nombre": "Pepperoni",
+        "descripcion": "Mozzarella, salsa de tomate, pepperoni y parmesano.",
+        "precio": 26000,
+        "foto": "img/carta-03.webp",
+        "etiquetas": [
+          "casa"
+        ]
+      },
+      {
+        "id": "mortadela",
+        "categoria": "pizzas",
+        "nombre": "Mortadela",
+        "descripcion": "Mozzarella, mortadela de Las Dinas, stracciatella, oliva y pimienta.",
+        "precio": 26000,
+        "foto": "img/carta-04.webp"
+      },
+      {
+        "id": "fugazzeta-rellena",
+        "categoria": "pizzas",
+        "nombre": "Fugazzeta rellena",
+        "descripcion": "Mozzarella, jamón natural, cebolla blanca y morada, hierbas frescas.",
+        "precio": 29000,
+        "foto": "img/carta-05.webp"
+      },
+      {
+        "id": "hongos",
+        "categoria": "pizzas",
+        "nombre": "Hongos",
+        "descripcion": "Mozzarella, hongos asados y crema de ajo.",
+        "precio": 26000,
+        "foto": "img/carta-06.webp"
+      },
+      {
+        "id": "vodka-sauce",
+        "categoria": "pizzas",
+        "nombre": "Vodka Sauce",
+        "descripcion": "Mozzarella, salsa de vodka, stracciatella y ají molido.",
+        "precio": 26000,
+        "foto": "img/carta-07.webp",
+        "etiquetas": [
+          "picante"
+        ]
+      },
+      {
+        "id": "hot-cipolla",
+        "categoria": "pizzas",
+        "nombre": "Hot Cipolla",
+        "descripcion": "Mozzarella, cebolla blanca y morada y sweet chilli. Con queso vegano: +$2.000.",
+        "precio": 26000,
+        "foto": "img/carta-08.webp"
+      },
+      {
+        "id": "especial-del-dia",
+        "categoria": "pizzas",
+        "nombre": "Especial del día",
+        "descripcion": "La pizza fuera de carta de la semana. Preguntá cuál salió hoy.",
+        "precio": 26000,
+        "foto": "img/carta-09.webp",
+        "etiquetas": [
+          "nuevo"
+        ]
+      },
+      {
+        "id": "pan-de-ajo",
+        "categoria": "entradas",
+        "nombre": "Pan de ajo",
+        "descripcion": "Ración del clásico pan de ajo tipo americano.",
+        "precio": 10000
+      },
+      {
+        "id": "faina",
+        "categoria": "entradas",
+        "nombre": "Fainá clásica",
+        "descripcion": "La de siempre, para la pizza o sola.",
+        "precio": 7000
+      },
+      {
+        "id": "faina-portobellos",
+        "categoria": "entradas",
+        "nombre": "Fainá con cebollas y portobellos",
+        "descripcion": "Portobellos asados, cebollas caramelizadas y crema de ajos.",
+        "precio": 16000,
+        "etiquetas": [
+          "veggie"
+        ]
+      },
+      {
+        "id": "triolet",
+        "categoria": "entradas",
+        "nombre": "Triolet",
+        "descripcion": "Degustación de quesos seleccionados, según disponibilidad.",
+        "precio": 16000
+      },
+      {
+        "id": "spianata",
+        "categoria": "entradas",
+        "nombre": "Platito de spianata",
+        "descripcion": "Ración de spianata de Las Dinas Chacinados.",
+        "precio": 16000
+      },
+      {
+        "id": "tiramisu",
+        "categoria": "postres",
+        "nombre": "Tiramisú Cynar",
+        "descripcion": "Mascarpone, café Puerto Blest, Cynar y cacao amargo.",
+        "precio": 10000
+      },
+      {
+        "id": "panqueques",
+        "categoria": "postres",
+        "nombre": "Panqueques",
+        "descripcion": "Con dulce de leche y caramelo.",
+        "precio": 10000
+      },
+      {
+        "id": "affogato",
+        "categoria": "postres",
+        "nombre": "Affogato",
+        "descripcion": "Ristretto, helado de almendras y praliné de nueces.",
+        "precio": 10000
+      },
+      {
+        "id": "agua",
+        "categoria": "bebidas",
+        "nombre": "Agua mineral o soda con limón",
+        "precio": 5000
+      },
+      {
+        "id": "aguita",
+        "categoria": "bebidas",
+        "nombre": "Agüita fresca saborizada",
+        "descripcion": "Hecha en casa.",
+        "precio": 6000
+      },
+      {
+        "id": "gaseosa",
+        "categoria": "bebidas",
+        "nombre": "Gaseosas",
+        "precio": 6000
+      },
+      {
+        "id": "porron",
+        "categoria": "bebidas",
+        "nombre": "Porrón Corona o Miller",
+        "precio": 8000
+      },
+      {
+        "id": "tirada",
+        "categoria": "bebidas",
+        "nombre": "Cerveza tirada",
+        "descripcion": "Copa de 410 cc: Stout, IPA o Golden. Solo en el local.",
+        "precio": 9000
+      }
+    ]
+  },
+  "textos": {
+    "tuPedido": "Tu caja",
+    "verPedido": "Ver tu caja",
+    "carritoVacio": "La caja está vacía.",
+    "carritoVacioSub": "Sacá una carta o elegí de la carta y aparece acá."
+  }
+}

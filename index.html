@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demone Pizza · Pizza de fermentación lenta en Núñez</title>
+<meta property="og:image" content="https://demone-pizza.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="demone: pila de cajas de pizza, el diablito y la carta">
+<meta property="og:title" content="Demone Pizza · Pizza de fermentación lenta en Núñez">
+<meta property="og:description" content="La carta, pedidos para llevar sin apps y la tirada del Demone. Crámer 3476, Núñez.">
+<meta property="og:url" content="https://demone-pizza.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Demone Pizza">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://demone-pizza.vercel.app/img/og.jpg?v=1">
+<meta name="description" content="Demone Pizza: pizza de fermentación lenta, vino y cositas en Crámer 3476, Núñez. Miércoles a domingo desde las 19:30 hs. Pedí para llevar directo desde la web.">
+<meta name="theme-color" content="#BC3328">
+<link rel="icon" href="img/diablito.svg" type="image/svg+xml">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('con-intro')</script>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero-pizza.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="kit/kit.css?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="kit/mapa.css?v=1" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="kit/kit.css?v=1"></noscript>
+</head>
+<body>
+
+<!-- barra: una caja kraft fija (aparece al dejar el hero) -->
+<header class="barra" id="barra">
+  <a class="barra-marca" href="#inicio" aria-label="Demone, inicio">demone</a>
+  <nav class="barra-links" aria-label="Secciones">
+    <a href="#wow">Tirada</a><a href="#carta">La carta</a><a href="#llevar">Para llevar</a><a href="#noches">Noches</a><a href="#llegar">Cómo llegar</a>
+  </nav>
+  <button class="barra-caja" type="button" data-kit-open="carrito" aria-label="Ver tu caja"><span>Tu caja</span><b id="barra-n">0</b></button>
+  <button class="barra-menu" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav class="menu-pila" aria-label="Menú">
+    <a class="caja" href="#wow" style="--x:-3%;--r:-1.2deg"><span>Tirate las cartas</span></a>
+    <a class="caja" href="#carta" style="--x:2%;--r:1deg"><span>La carta</span></a>
+    <a class="caja caja--roja" href="#llevar" style="--x:-1%;--r:-.6deg"><span>Pedí para llevar</span></a>
+    <a class="caja" href="#noches" style="--x:3%;--r:.8deg"><span>Noches Demone</span></a>
+    <a class="caja" href="#llegar" style="--x:-1%;--r:-.3deg"><span>Cómo llegar</span></a>
+  </nav>
+  <button class="menu-x" type="button" id="menu-x" aria-label="Cerrar el menú">×</button>
+</div>
+
+<main>
+<!-- ============ HERO · LA PILA ABIERTA ============ -->
+<section class="hA" id="inicio" aria-label="Demone Pizza">
+  <h1 class="hA-marca"><span class="sr">Demone Pizza</span><span class="hA-palabra" aria-hidden="true">demone</span></h1>
+  <p class="hA-bajada">Pizza de fermentación lenta,<br>vino y cositas.</p>
+  <p class="hA-datos"><span>Mié a dom · desde las 19:30 hs</span><span>Crámer 3476 · Núñez</span></p>
+
+  <figure class="pared pared--izq" aria-hidden="true"><img src="img/pared-horno.webp" alt="" width="560" height="718" loading="lazy"></figure>
+  <figure class="pared pared--der" aria-hidden="true"><img src="img/pared-vereda.webp" alt="" width="560" height="718" loading="lazy"><img class="pared-diablo" src="img/diablito.svg" alt="" width="1160" height="1326"></figure>
+
+  <nav class="pila" aria-label="Secciones">
+    <img class="pila-diablo" src="img/diablito.svg" alt="" width="1160" height="1326">
+    <div class="abierta" style="--i:-1;--x:0%;--r:0deg" aria-hidden="true">
+      <div class="tapa"><span>Demone</span></div>
+      <div class="base"><img src="img/hero-pizza.webp" alt="" width="600" height="600" fetchpriority="high"></div>
+    </div>
+    <a class="caja" href="#wow" style="--i:0;--x:-3%;--r:-1.4deg"><span>Tirate las cartas</span><i aria-hidden="true">→</i></a>
+    <a class="caja" href="#carta" style="--i:1;--x:2%;--r:1deg"><span>La carta</span><i aria-hidden="true">→</i></a>
+    <a class="caja caja--roja" href="#llevar" style="--i:2;--x:-1%;--r:-.6deg"><span>Pedí para llevar</span><i aria-hidden="true">→</i></a>
+    <a class="caja" href="#noches" style="--i:3;--x:3%;--r:.8deg"><span>Noches Demone</span><i aria-hidden="true">→</i></a>
+    <a class="caja" href="#llegar" style="--i:4;--x:-1%;--r:-.3deg"><span>Cómo llegar</span><i aria-hidden="true">→</i></a>
+  </nav>
+</section>
+
+<!-- ============ WOW · LA TIRADA DEL DEMONE ============ -->
+<section class="wow" id="wow" aria-labelledby="wow-t">
+  <header class="wow-cab rv">
+    <p class="ante">Noche de tarot, todos los días</p>
+    <h2 id="wow-t">¿Qué pizza te toca hoy?</h2>
+    <p class="wow-bajada">Tocá una carta del mazo o arrastrala para arriba: el Demone te la lee.</p>
+  </header>
+  <div class="mesa">
+    <div class="tc" id="tc" aria-live="polite">
+      <div class="tc-in">
+        <div class="tc-cara tc-dorso" aria-hidden="true">
+          <div class="dorso-marco"><img src="img/diablito.svg" alt="" width="1160" height="1326"><span>Demone</span></div>
+        </div>
+        <article class="tc-cara tc-frente">
+          <div class="tf-marco">
+            <p class="tf-num" data-f="num">III</p>
+            <figure class="tf-foto"><img data-f="foto" src="img/carta-03.webp" alt="" width="640" height="444" loading="lazy"></figure>
+            <p class="tf-arcano" data-f="arcano">El Diablo</p>
+            <h3 class="tf-nombre" data-f="nombre">Pepperoni</h3>
+            <p class="tf-lectura" data-f="lectura">—</p>
+            <p class="tf-ing" data-f="ing">—</p>
+            <div class="tf-pie"><span class="tf-precio" data-f="precio">$26.000</span><button class="mas" type="button" aria-label="Sumar a tu caja" data-f="sumar">+<em class="mas-n" hidden>0</em></button></div>
+          </div>
+        </article>
+      </div>
+      <p class="tc-invita">Elegí tu carta</p>
+    </div>
+    <div class="abanico" id="abanico" role="list" aria-label="Mazo de pizzas"></div>
+    <div class="mesa-acc"><button class="lnk lnk--claro" id="azar" type="button">Que elija el Demone</button></div>
+  </div>
+</section>
+
+<!-- ============ LA CARTA (vidriera) ============ -->
+<section class="carta" id="carta" aria-labelledby="carta-t">
+  <header class="sec-cab rv">
+    <p class="ante ante--rojo">La carta</p>
+    <h2 id="carta-t">Nueve pizzas, un solo tamaño.</h2>
+    <p class="sec-bajada">Fermentación lenta, livianas y de cocción rápida. Recomendamos una pizza por persona.</p>
+  </header>
+  <div class="vidriera">
+    <div class="vid-pizzas" id="vid-pizzas" aria-label="Pizzas"></div>
+    <aside class="vid-lado">
+      <div class="vid-tabs" role="tablist" aria-label="Más de la carta">
+        <button role="tab" type="button" aria-selected="true" data-tab="entradas">Entradas</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="postres">Postres</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="bebidas">Bebidas</button>
+      </div>
+      <div class="vid-listas" id="vid-listas"></div>
+      <a class="lnk lnk--chico" href="carta/">Ver la carta del QR →</a>
+    </aside>
+  </div>
+  <div data-kit="carta" class="kit-oculta" hidden></div>
+</section>
+
+<!-- ============ PARA LLEVAR ============ -->
+<section class="llevar" id="llevar" aria-labelledby="llevar-t">
+  <figure class="llevar-foto rv"><img src="img/llevar-caja.webp" alt="Una pizza en la caja de Demone" width="1066" height="817" loading="lazy"></figure>
+  <div class="llevar-txt">
+    <header class="rv">
+      <p class="ante ante--negro">Para llevar · sin apps</p>
+      <h2 id="llevar-t">Armá tu caja y pasala a buscar.</h2>
+    </header>
+    <ol class="pasos">
+      <li class="paso rv" style="--d:0"><b>Elegís</b><span>De la carta o con una tirada de tarot.</span></li>
+      <li class="paso rv" style="--d:1"><b>Pagás acá</b><span>Con Mercado Pago, sin comisión de apps.</span></li>
+      <li class="paso rv" style="--d:2"><b>Retirás</b><span>En Crámer 3476, de miércoles a domingo desde las 19:30 hs.</span></li>
+    </ol>
+    <div class="llevar-acc rv"><button class="btn-caja btn-caja--negra" type="button" data-kit-open="carrito">Ver tu caja</button><a class="lnk" href="#carta">Ir a la carta</a></div>
+    <p class="nota">¿Delivery? Seguís encontrándolos en Rappi y PedidosYa.</p>
+  </div>
+</section>
+
+<!-- ============ NOCHES DEMONE ============ -->
+<section class="noches" id="noches" aria-labelledby="noches-t">
+  <header class="sec-cab rv">
+    <p class="ante">Noches Demone</p>
+    <h2 id="noches-t">Tarot, DJ, Fuga Fest y cumple.</h2>
+    <p class="sec-bajada">Casi todas las semanas hay algo. Las fechas salen primero en Instagram.</p>
+  </header>
+  <div class="afiches" id="afiches">
+    <button class="afiche" type="button" style="--r:-3deg" data-src="img/afiche-primavera.webp"><img src="img/afiche-primavera.webp" alt="Afiche: Bienvenida primavera en Demone, tarot, música, pizza y vinito" width="720" height="900" loading="lazy"></button>
+    <button class="afiche" type="button" style="--r:2deg" data-src="img/afiche-fuga.webp"><img src="img/afiche-fuga.webp" alt="Afiche: Fuga Fest, indie mood" width="720" height="900" loading="lazy"></button>
+    <button class="afiche" type="button" style="--r:-1.5deg" data-src="img/afiche-casa-tomada.webp"><img src="img/afiche-casa-tomada.webp" alt="Afiche: Casa Tomada en Demone" width="720" height="720" loading="lazy"></button>
+    <button class="afiche" type="button" style="--r:3deg" data-src="img/afiche-champein.webp"><img src="img/afiche-champein.webp" alt="Afiche: Pizza con champein" width="720" height="899" loading="lazy"></button>
+    <button class="afiche" type="button" style="--r:-2.5deg" data-src="img/afiche-fin-de-ano.webp"><img src="img/afiche-fin-de-ano.webp" alt="Afiche: fin de año en Demone" width="720" height="892" loading="lazy"></button>
+  </div>
+  <p class="noches-acc rv"><a class="btn-caja" href="https://instagram.com/demonepizza" target="_blank" rel="noopener">Seguilas en @demonepizza</a></p>
+</section>
+
+<!-- ============ LA NOCHE EN DEMONE ============ -->
+<section class="noche" id="noche" aria-labelledby="noche-t">
+  <header class="sec-cab rv">
+    <p class="ante ante--rojo">La noche en Demone</p>
+    <h2 id="noche-t">Mesitas, vereda y vino natural.</h2>
+  </header>
+  <div class="galeria" id="galeria">
+    <button class="gal gal--grande" type="button" data-src="img/noche-mesa.webp"><img src="img/noche-mesa-ch.webp" alt="Mesa de Demone de noche" width="480" height="600" loading="lazy"></button>
+    <button class="gal" type="button" data-src="img/noche-brindis.webp"><img src="img/noche-brindis-ch.webp" alt="Brindis con vino tinto" width="480" height="600" loading="lazy"></button>
+    <button class="gal" type="button" data-src="img/noche-vinos.webp"><img src="img/noche-vinos-ch.webp" alt="Botellas de vino natural" width="480" height="600" loading="lazy"></button>
+    <button class="gal" type="button" data-src="img/noche-vino.webp"><img src="img/noche-vino-ch.webp" alt="Sirviendo vino en la mesa" width="480" height="600" loading="lazy"></button>
+    <button class="gal" type="button" data-src="img/noche-vereda.webp"><img src="img/noche-vereda-ch.webp" alt="Brindis en la vereda frente al local" width="480" height="600" loading="lazy"></button>
+  </div>
+</section>
+
+<!-- ============ CÓMO LLEGAR ============ -->
+<section class="llegar" id="llegar" aria-labelledby="llegar-t">
+  <div class="mapa" data-kit-mapa data-lat="-34.5529185" data-lng="-58.4718167" data-zoom="16" data-nombre="Demone Pizza" data-direccion="Crámer 3476, Núñez" data-filtro="sepia(.2) saturate(.85)" data-globo-alto="86">
+    <template data-kit-mapa-pin><div class="pin"><img src="img/diablito.svg" alt="" width="58" height="66"></div></template>
+  </div>
+  <div class="llegar-txt">
+    <p class="ante ante--rojo">Cómo llegar</p>
+    <h2 id="llegar-t">Crámer 3476, Núñez.</h2>
+    <p class="estado" id="estado">&nbsp;</p>
+    <dl class="horas">
+      <div><dt>Lunes y martes</dt><dd>Cerrado</dd></div>
+      <div><dt>Miércoles a domingo</dt><dd>19:30 a 00:00 hs</dd></div>
+    </dl>
+    <p class="llegar-acc"><a class="btn-caja btn-caja--negra" href="https://www.google.com/maps/place/DEMONE+Pizza/@-34.5529185,-58.4718167,17z" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <nav class="pie-pila" aria-label="Secciones">
+    <a href="#carta">La carta</a><a href="#llevar">Para llevar</a><a href="#noches">Noches</a><a href="https://instagram.com/demonepizza" target="_blank" rel="noopener">@demonepizza</a>
+  </nav>
+  <p class="pie-marca">demone</p>
+  <p class="pie-datos">Pizza, vino y cositas · Crámer 3476, Núñez · Mié a dom desde las 19:30 hs</p>
+  <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="visor-img" alt="">
+  <button class="visor-x" type="button" id="visor-x" aria-label="Cerrar">×</button>
+  <button class="visor-nav visor-nav--prev" type="button" id="visor-prev" aria-label="Anterior">←</button>
+  <button class="visor-nav visor-nav--next" type="button" id="visor-next" aria-label="Siguiente">→</button>
+</div>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
