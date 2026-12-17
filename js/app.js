@@ -119,10 +119,10 @@ document.addEventListener('kit:carta', (e) => {
   const pizzas = productos.filter(p => p.categoria === 'pizzas' && p.disponible !== false);
   $('#vid-pizzas').innerHTML = pizzas.map((p, i) => `
     <article class="pz">
-      <figure class="pz-foto">${p.foto ? `<img src="${esc(p.foto)}" alt="Pizza ${esc(p.nombre)}" width="640" height="480" loading="lazy">` : ''}<span class="pz-n">${String(i + 1).padStart(2, '0')}</span></figure>
+      <figure class="pz-foto">${p.foto ? `<img src="${esc(p.foto)}" alt="Pizza ${esc(p.nombre)}" width="640" height="480" loading="lazy">` : ''}<span class="pz-n">${String(i + 1).padStart(2, '0')}</span>${p.precio != null ? `<div data-kit-qty="${esc(p.id)}"></div>` : ''}</figure>
       <h3>${esc(p.nombre)} ${(p.etiquetas || []).map(t => kit.etiquetaHTML ? kit.etiquetaHTML(t) : '').join('')}</h3>
       <p>${esc(p.descripcion || '')}</p>
-      <div class="pz-pie"><span class="precio">${fmt(p.precio)}</span>${p.precio != null ? `<div data-kit-qty="${esc(p.id)}"></div>` : ''}</div>
+      <div class="pz-pie"><span class="precio">${fmt(p.precio)}</span></div>
     </article>`).join('') + `<div class="pz-caja"><b>Una por persona.</b><span>Retirás en Crámer 3476, de miércoles a domingo desde las 19:30 hs.</span><button class="btn-caja" type="button" data-kit-open="carrito">Ver tu caja</button></div>`;
   const cats = ['entradas', 'postres', 'bebidas'];
   const activa = $('.vid-tabs [aria-selected="true"]')?.dataset.tab || 'entradas';
@@ -134,6 +134,7 @@ document.addEventListener('kit:carta', (e) => {
         ${SOLO_LOCAL.has(p.id) || p.precio == null ? '<span class="solo">Local</span>' : `<div data-kit-qty="${esc(p.id)}"></div>`}</li>`).join('')}
     </ul>`).join('');
   kit.carrito?.sync();
+  precargar();
   actualizarMazo();
 });
 $$('.vid-tabs button').forEach(b => b.addEventListener('click', () => {
@@ -187,23 +188,35 @@ function pintarBadge() { if (elegida < 0) return; const n = cantDe(MAZO[elegida]
 function actualizarMazo() { if (elegida >= 0) llenar(elegida); }
 document.addEventListener('kit:carrito', pintarBadge);
 
-function elegir(i, desde) {
+const precargadas = new Map();
+function precargar() { MAZO.forEach((c, i) => { const src = dato(i).foto; if (src && !precargadas.has(src)) { const im = new Image(); im.decoding = 'async'; im.src = src; precargadas.set(src, im); } }); }
+const lista = (src) => { const im = precargadas.get(src); return im ? (im.decode ? im.decode().catch(() => {}) : Promise.resolve()) : Promise.resolve(); };
+const espera = (ms) => new Promise(r => setTimeout(r, ms));
+
+async function elegir(i) {
   if (ocupado || i === elegida) return;
   ocupado = true;
-  const prev = elegida; elegida = i;
+  const primera = elegida < 0;
+  elegida = i;
   minis.forEach((m, k) => m.classList.toggle('sacada', k === i));
   tc.classList.add('jugada');
   const rt = tc.getBoundingClientRect();
-  if (rt.top < 70 || rt.bottom > innerHeight) scrollBy({ top: rt.top - 76, behavior: reduce ? 'auto' : 'smooth' });
-  const mostrar = () => {
+  if (rt.top < 64 || rt.bottom > innerHeight + 40) scrollBy({ top: rt.top - 80, behavior: 'auto' });
+  await Promise.race([lista(dato(i).foto), espera(700)]);
+  if (primera || reduce) {
     llenar(i);
-    const r0 = (desde || minis[i]).getBoundingClientRect(), r1 = tc.getBoundingClientRect();
-    const dx = (r0.left + r0.width / 2) - (r1.left + r1.width / 2), dy = (r0.top + r0.height / 2) - (r1.top + r1.height / 2), s = r0.width / r1.width;
-    if (!reduce) tc.animate([{ transform: `translate(${dx}px,${dy}px) scale(${s})` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
-    setTimeout(() => { tc.classList.add('volteada'); setTimeout(() => (ocupado = false), 420); }, reduce ? 0 : 430);
-  };
-  if (prev >= 0 && tc.classList.contains('volteada')) { tc.classList.remove('volteada'); setTimeout(mostrar, reduce ? 0 : 380); }
-  else mostrar();
+    tc.classList.add('volteada');
+    await espera(reduce ? 0 : 620);
+  } else {
+    // la carta gira de canto, cambia de pizza y vuelve: un solo movimiento, sin saltos
+    const a = tc.animate([{ transform: 'perspective(1200px) rotateY(0deg)' }, { transform: 'perspective(1200px) rotateY(90deg)' }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    await a.finished;
+    llenar(i);
+    const b = tc.animate([{ transform: 'perspective(1200px) rotateY(-90deg)' }, { transform: 'perspective(1200px) rotateY(0deg)' }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    a.cancel();
+    await b.finished;
+  }
+  ocupado = false;
 }
 
 minis.forEach(m => {
@@ -223,11 +236,11 @@ minis.forEach(m => {
   m.addEventListener('pointerup', e => {
     if (e.pointerId !== id) return;
     id = null; m.classList.remove('arrastra');
-    if (!mov || e.clientY - y0 < -50) elegir(+m.dataset.i, m);
+    if (!mov || e.clientY - y0 < -50) elegir(+m.dataset.i);
     requestAnimationFrame(() => (m.style.translate = ''));
   });
   m.addEventListener('pointercancel', e => { if (e.pointerId === id) { id = null; m.classList.remove('arrastra'); m.style.translate = ''; } });
-  m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(+m.dataset.i, m); } });
+  m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(+m.dataset.i); } });
 });
 
 const azar = () => {
